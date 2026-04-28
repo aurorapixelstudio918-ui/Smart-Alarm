@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion } from 'motion/react';
 import { CloudRain, Wind, Zap, Volume2, VolumeX } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
@@ -13,6 +13,30 @@ const SOUNDS = [
 
 export default function AmbientSounds() {
   const { activeSound, setActiveSound } = useAppStore();
+
+  useEffect(() => {
+    const audioMap: Record<string, string> = {
+      rain: 'https://actions.google.com/sounds/v1/weather/rain_heavy.ogg',
+      mountain: 'https://actions.google.com/sounds/v1/weather/wind.ogg',
+      beats: 'https://actions.google.com/sounds/v1/science_fiction/low_frequency_noise.ogg',
+    };
+
+    let audio: HTMLAudioElement | null = null;
+
+    if (activeSound !== 'none') {
+      audio = new Audio(audioMap[activeSound]);
+      audio.loop = true;
+      audio.play().catch(err => console.warn('Audio playback blocked:', err));
+    }
+
+    return () => {
+      if (audio) {
+        audio.pause();
+        audio.src = '';
+        audio = null;
+      }
+    };
+  }, [activeSound]);
 
   return (
     <div className="p-4 bg-white/5 border border-white/10 rounded-3xl mt-4">

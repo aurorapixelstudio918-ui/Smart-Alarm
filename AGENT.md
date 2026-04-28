@@ -20,10 +20,11 @@ Anda adalah Senior Software Architect & Lead Full-stack Developer. Saat proyek i
    - **Active Alarm Response**: Sistem Stop/Snooze interaktif. Alarm yang sedang menyala akan memunculkan overlay high-impact untuk respon cepat.
    - **Smart Morning Routine**: Checklist otomatis pasca-bangun (Hidrasi, Stretching, Meditasi) untuk membangun produktivitas.
    - **Deep Focus Mode & Timer**: Mode konsentrasi tinggi untuk Meeting/Event. Dilengkapi dengan **Smart Stopwatch & Timer** (Circular Glow UI) untuk manajemen durasi kerja.
-   - **Ambient Soundscape**: Pemutar suara hujan (Jakarta Rain), angin, dan binaural beats gratis untuk fokus (Focus Mode) dan relaksasi (Sleep Mode).
-   - **AI Vision SCAN**: Mesin pengolah foto-ke-jadwal. Menggunakan Gemini Vision untuk ekstraksi data kegiatan dari gambar secara otomatis.
-   - **Sleep Wind-Down (Ritual Malam)**: Sugesti otomatis jam 22:00 untuk menenangkan diri (Screen-off, Journaling, Ambient Sound) sebelum istirahat.
-   - **Adaptive Awareness**: Deteksi hari libur/Minggu secara otomatis untuk menyesuaikan rutinitas alarm.
+   - **Ambient Soundscape**: Pemutar suara hujan (Jakarta Rain), angin, dan binaural beats. Menggunakan **Global Audio Loop** via `Audio` API.
+   - **AI Vision SCAN**: Mesin pengolah foto-ke-jadwal otomatis.
+   - **Sleep Wind-Down (Ritual Malam)**: Sugesti otomatis jam 22:00.
+   - **Adaptive Awareness**: Deteksi hari libur/Minggu otomatis.
+   - **Efficiency (Low-Heat Logic)**: Geolocation dioptimalkan dengan `enableHighAccuracy: false` dan cache 30 menit untuk mencegah overheating.
 
 4. **Group & Collaboration Architecture (High Priority for Shell Integration)**
    - **Identity Management**: Koneksi antar user menggunakan UID yang terikat pada Nomor Telepon (Firebase Auth OTP).

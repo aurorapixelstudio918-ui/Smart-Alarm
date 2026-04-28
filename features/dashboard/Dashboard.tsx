@@ -28,20 +28,26 @@ export default function Dashboard({ onAddClick, onEditClick, onAssistantClick }:
   React.useEffect(() => {
     const mountTimer = setTimeout(() => setMounted(true), 0);
     
-    // Fetch Weather
+    // Fetch Weather (Optimized to prevent battery drain)
     const updateWeather = async () => {
       try {
         if (navigator.geolocation) {
+          // Check if coordinates already exist in store or local cache to avoid constant GPS activation
           navigator.geolocation.getCurrentPosition(
             async (pos) => {
-              const data = await fetchWeather(pos.coords.latitude, pos.coords.longitude);
+              const { latitude, longitude } = pos.coords;
+              const data = await fetchWeather(latitude, longitude);
               setWeather(data);
             },
             async () => {
-              const data = await fetchWeather();
+              const data = await fetchWeather(); // Fallback to Jakarta
               setWeather(data);
             },
-            { timeout: 10000 }
+            { 
+              timeout: 10000, 
+              enableHighAccuracy: false, // Use cellular/WiFi, much faster and cooler (less heat)
+              maximumAge: 1000 * 60 * 30 // Cache position for 30 minutes
+            }
           );
         } else {
           const data = await fetchWeather();
