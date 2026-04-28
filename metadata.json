@@ -1,0 +1,6 @@
+{
+  "name": "It's Me - Smart Alarm Assistant",
+  "description": "Professional high-end smart alarm and assistant embedded system.",
+  "requestFramePermissions": ["notification", "geolocation"],
+  "majorCapabilities": ["AI Assistant", "Smart Scheduling", "Event Reminder"]
+}
