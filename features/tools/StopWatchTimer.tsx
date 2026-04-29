@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Play, Pause, RotateCcw, Timer as TimerIcon, StopCircle } from 'lucide-react';
+import { Play, Pause, RotateCcw, Timer as TimerIcon, StopCircle, Edit2 } from 'lucide-react';
 
 const PRESETS = [
   { label: 'Power Nap', mins: 20 },
@@ -16,6 +16,9 @@ export default function StopWatchTimer() {
   const [isRunning, setIsRunning] = useState(false);
   const [initialTime, setInitialTime] = useState(0);
   
+  const [showAdjust, setShowAdjust] = useState(false);
+  const [tempMins, setTempMins] = useState(0);
+  const [tempSecs, setTempSecs] = useState(0);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
@@ -40,6 +43,13 @@ export default function StopWatchTimer() {
     };
   }, [isRunning, mode]);
 
+  const adjustTime = () => {
+    const totalSecs = (tempMins * 60) + tempSecs;
+    setTimeLeft(totalSecs);
+    setInitialTime(totalSecs);
+    setShowAdjust(false);
+  };
+
   const formatTime = (seconds: number) => {
     const h = Math.floor(seconds / 3600);
     const m = Math.floor((seconds % 3600) / 60);
@@ -47,12 +57,12 @@ export default function StopWatchTimer() {
     return `${h > 0 ? h + ':' : ''}${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
   };
 
-  const startPreset = (mins: number) => {
+  const applyPreset = (mins: number) => {
     const secs = mins * 60;
     setInitialTime(secs);
     setTimeLeft(secs);
     setMode('timer');
-    setIsRunning(true);
+    setIsRunning(true); // Klik preset langsung jalan otomatis
   };
 
   const reset = () => {
@@ -105,9 +115,76 @@ export default function StopWatchTimer() {
         </svg>
 
         <div className="relative z-10 flex flex-col items-center">
-          <h2 className="text-6xl font-display font-medium text-white tabular-nums tracking-tighter">
-            {formatTime(timeLeft)}
-          </h2>
+          <div className="flex items-center gap-4">
+            {!isRunning && mode === 'timer' && (
+              <div className="flex flex-col gap-1 mr-2">
+                <button 
+                  onClick={() => {
+                    const newTime = timeLeft + 300;
+                    setTimeLeft(newTime);
+                    setInitialTime(newTime);
+                  }}
+                  className="px-2 py-1 rounded-md bg-white/5 border border-white/10 text-[9px] font-bold text-gray-400 hover:bg-white/10"
+                >
+                  +5m
+                </button>
+                <button 
+                  onClick={() => setTimeLeft(Math.max(0, timeLeft - 60))}
+                  className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:bg-white/10 transition-all"
+                >
+                  -
+                </button>
+              </div>
+            )}
+            <div 
+              className={`cursor-pointer group relative flex flex-col items-center ${!isRunning && mode === 'timer' ? 'hover:text-blue-400 transition-colors' : ''}`}
+              onClick={() => {
+                if (!isRunning && mode === 'timer') {
+                  setTempMins(Math.floor(timeLeft / 60));
+                  setTempSecs(timeLeft % 60);
+                  setShowAdjust(true);
+                }
+              }}
+            >
+              <div className="flex items-center gap-2">
+                <h2 className="text-6xl font-display font-medium text-white tabular-nums tracking-tighter">
+                  {formatTime(timeLeft)}
+                </h2>
+                {!isRunning && mode === 'timer' && (
+                  <Edit2 size={16} className="text-blue-400 opacity-50 group-hover:opacity-100 transition-opacity" />
+                )}
+              </div>
+              {!isRunning && mode === 'timer' && (
+                <div className="mt-1 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                  <span className="text-[7px] text-blue-400 font-bold uppercase tracking-widest">Klik untuk atur manual</span>
+                </div>
+              )}
+            </div>
+            {!isRunning && mode === 'timer' && (
+              <div className="flex flex-col gap-1 ml-2">
+                <button 
+                  onClick={() => {
+                    const newTime = timeLeft + 60;
+                    setTimeLeft(newTime);
+                    setInitialTime(newTime);
+                  }}
+                  className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:bg-white/10 transition-all"
+                >
+                  +
+                </button>
+                <button 
+                  onClick={() => {
+                    const newTime = timeLeft + 300;
+                    setTimeLeft(newTime);
+                    setInitialTime(newTime);
+                  }}
+                  className="px-2 py-1 rounded-md bg-white/5 border border-white/10 text-[9px] font-bold text-gray-400 hover:bg-white/10"
+                >
+                  +5m
+                </button>
+              </div>
+            )}
+          </div>
           <span className="text-[10px] font-bold text-gray-500 uppercase tracking-[0.4em] mt-2">
             {isRunning ? (mode === 'timer' ? 'Focusing' : 'Tracking') : 'Ready'}
           </span>
@@ -146,7 +223,7 @@ export default function StopWatchTimer() {
           {PRESETS.map((preset) => (
             <button 
               key={preset.label}
-              onClick={() => startPreset(preset.mins)}
+              onClick={() => applyPreset(preset.mins)}
               className="flex flex-col items-center p-4 bg-white/5 border border-white/10 rounded-2xl hover:bg-white/10 transition-all group"
             >
               <span className="text-xs font-bold text-white mb-1">{preset.mins}m</span>
@@ -155,6 +232,63 @@ export default function StopWatchTimer() {
           ))}
         </div>
       )}
+
+      {/* Adjust Overlay */}
+      <AnimatePresence>
+        {showAdjust && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[60] bg-black/80 backdrop-blur-md flex items-center justify-center p-6"
+          >
+            <motion.div 
+              initial={{ scale: 0.9, y: 20 }}
+              animate={{ scale: 1, y: 0 }}
+              className="bg-gray-900 border border-white/10 p-8 rounded-[40px] w-full max-w-xs"
+            >
+              <h3 className="text-lg font-display font-medium text-white mb-6 text-center">Set Timer</h3>
+              
+              <div className="flex items-center justify-center gap-4 mb-8">
+                <div className="flex flex-col items-center gap-2">
+                  <span className="text-[9px] font-bold text-gray-500 uppercase tracking-widest">Mins</span>
+                  <input 
+                    type="number" 
+                    value={tempMins}
+                    onChange={(e) => setTempMins(parseInt(e.target.value) || 0)}
+                    className="w-20 bg-white/5 border border-white/10 rounded-2xl p-4 text-2xl font-bold text-white text-center focus:outline-none focus:border-blue-500"
+                  />
+                </div>
+                <span className="text-2xl font-bold text-gray-700 mt-6">:</span>
+                <div className="flex flex-col items-center gap-2">
+                  <span className="text-[9px] font-bold text-gray-500 uppercase tracking-widest">Secs</span>
+                  <input 
+                    type="number" 
+                    value={tempSecs}
+                    onChange={(e) => setTempSecs(parseInt(e.target.value) || 0)}
+                    className="w-20 bg-white/5 border border-white/10 rounded-2xl p-4 text-2xl font-bold text-white text-center focus:outline-none focus:border-blue-500"
+                  />
+                </div>
+              </div>
+
+              <div className="flex gap-3">
+                <button 
+                  onClick={() => setShowAdjust(false)}
+                  className="flex-1 py-4 rounded-2xl bg-white/5 text-[10px] font-bold text-gray-400 uppercase tracking-widest"
+                >
+                  Cancel
+                </button>
+                <button 
+                  onClick={adjustTime}
+                  className="flex-1 py-4 rounded-2xl bg-blue-600 text-[10px] font-bold text-white uppercase tracking-widest shadow-lg shadow-blue-500/20"
+                >
+                  Save
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

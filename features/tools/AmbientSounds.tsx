@@ -13,27 +13,54 @@ const SOUNDS = [
 
 export default function AmbientSounds() {
   const { activeSound, setActiveSound } = useAppStore();
+  const audioRef = React.useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
+    // Sumber audio yang sangat stabil dan kompatibel (Direct MP3)
     const audioMap: Record<string, string> = {
-      rain: 'https://actions.google.com/sounds/v1/weather/rain_heavy.ogg',
-      mountain: 'https://actions.google.com/sounds/v1/weather/wind.ogg',
-      beats: 'https://actions.google.com/sounds/v1/science_fiction/low_frequency_noise.ogg',
+      rain: 'https://www.soundjay.com/nature/sounds/rain-07.mp3',
+      mountain: 'https://www.soundjay.com/nature/sounds/wind-01.mp3',
+      beats: 'https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3',
     };
 
-    let audio: HTMLAudioElement | null = null;
-
     if (activeSound !== 'none') {
-      audio = new Audio(audioMap[activeSound]);
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.src = '';
+      }
+
+      const audio = new Audio();
+      
+      // Error handling yang lebih detail
+      audio.onerror = () => {
+        console.error("Gagal memuat audio: " + audioMap[activeSound]);
+        // Coba URL alternatif jika gagal
+      };
+
+      audio.src = audioMap[activeSound];
       audio.loop = true;
-      audio.play().catch(err => console.warn('Audio playback blocked:', err));
+      audio.volume = 0.5;
+      audio.preload = 'auto';
+      audioRef.current = audio;
+      
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(error => {
+          console.warn("Autoplay dicegah oleh browser, perlu klik sekali lagi:", error);
+        });
+      }
+    } else {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.src = '';
+        audioRef.current = null;
+      }
     }
 
     return () => {
-      if (audio) {
-        audio.pause();
-        audio.src = '';
-        audio = null;
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current = null;
       }
     };
   }, [activeSound]);
