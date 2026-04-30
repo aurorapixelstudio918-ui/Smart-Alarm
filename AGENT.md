@@ -20,7 +20,6 @@ Anda adalah Senior Software Architect & Lead Full-stack Developer. Saat proyek i
    - **Active Alarm Response**: Sistem Stop/Snooze interaktif. Alarm yang sedang menyala akan memunculkan overlay high-impact untuk respon cepat.
    - **Smart Morning Routine**: Checklist otomatis pasca-bangun (Hidrasi, Stretching, Meditasi) untuk membangun produktivitas.
    - **Deep Focus Mode & Timer**: Mode konsentrasi tinggi untuk Meeting/Event. Dilengkapi dengan **Smart Stopwatch & Timer** (Circular Glow UI) dengan dukungan **Preset Manual (20m, 50m, 10m)** dan entri manual presisi.
-   - **Ambient Soundscape**: Pemutar suara hujan (Jakarta Rain), angin, dan Binaural Beats yang dioptimalkan untuk kompatibilitas lintas browser menggunakan MP3 Direct Stream.
    - **AI Vision SCAN**: Mesin pengolah foto-ke-jadwal otomatis.
    - **Sleep Wind-Down (Ritual Malam)**: Sugesti otomatis jam 22:00.
    - **Adaptive Awareness**: Deteksi hari libur/Minggu otomatis.
@@ -45,7 +44,7 @@ Anda adalah Senior Software Architect & Lead Full-stack Developer. Saat proyek i
 - `/features/dashboard`: Main UI, Clock, & Alarm List.
 - `/features/assistant`: Briefing logic & Chat Bubble UI.
 - `/features/alarm`: Modal Management & Alarm creation.
-- `/features/tools`: Smart Stopwatch, Timer, & Ambient Soundscape.
+- `/features/tools`: Smart Stopwatch & Timer.
 - `/features/vision`: AI Vision SCAN (Photo-to-Schedule).
 - `/features/events`: Morning Routine & Wind Down rituals.
 - `/lib/store`: Centralized state management (Zustand).

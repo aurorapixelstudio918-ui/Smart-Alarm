@@ -8,7 +8,6 @@ import { format, parse, isBefore, isAfter, addMinutes, isTomorrow, isWeekend } f
 import { fetchWeather } from '@/lib/weather';
 import RingingOverlay from '@/features/alarm/RingingOverlay';
 import MorningRoutine from '@/features/dashboard/MorningRoutine';
-import AmbientSounds from '@/features/tools/AmbientSounds';
 
 interface DashboardProps {
   onAddClick: () => void;
@@ -302,9 +301,6 @@ export default function Dashboard({ onAddClick, onEditClick, onAssistantClick }:
             <Plus size={16} />
           </motion.button>
         </div>
-
-        {/* Ambient Tools */}
-        <AmbientSounds />
 
         <div className="space-y-4 flex-1 overflow-y-auto overflow-x-hidden scrollbar-hide pb-20 no-scrollbar mt-4">
           <style jsx global>{`

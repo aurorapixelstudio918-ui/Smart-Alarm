@@ -33,8 +33,6 @@ interface AppState {
   setRoutineMode: (val: boolean) => void;
   focusMode: boolean;
   setFocusMode: (val: boolean) => void;
-  activeSound: 'none' | 'rain' | 'mountain' | 'beats';
-  setActiveSound: (sound: 'none' | 'rain' | 'mountain' | 'beats') => void;
   isAIScanning: boolean;
   setIsAIScanning: (val: boolean) => void;
   windDownMode: boolean;
@@ -97,8 +95,6 @@ export const useAppStore = create<AppState>((set) => ({
   setRoutineMode: (val) => set({ routineMode: val }),
   focusMode: false,
   setFocusMode: (val) => set({ focusMode: val }),
-  activeSound: 'none',
-  setActiveSound: (sound) => set({ activeSound: sound }),
   isAIScanning: false,
   setIsAIScanning: (val) => set({ isAIScanning: val }),
   windDownMode: false,
